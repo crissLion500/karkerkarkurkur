@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Era Mesozoica — Proyecto</title>
+  <style>
+    /* ---------- Reset y tipografía ---------- */
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      min-height:100vh;
+      /* fondo: la imagen en la misma carpeta */
+      background: url('weso.jpg') center/cover no-repeat fixed;
+      color:#1b2130;
+      padding:30px;
+    }
+
+    .container {
+      max-width:1000px;
+      margin:0 auto;
+      background: rgba(255,255,255,0.88);
+      border-radius:12px;
+      padding:28px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+
+    header { text-align:center; margin-bottom:18px; }
+    h1 {
+      font-size:2.1rem;
+      display:inline-block;
+      padding:8px 16px;
+      border-radius:8px;
+      background: linear-gradient(90deg, rgba(255,192,203,0.8), rgba(255,250,205,0.8));
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* animación del título (se mueve de izquierda a derecha) */
+    @keyframes slideTitle {
+      0% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      100% { transform: translateX(-8px); }
+    }
+    h1 { animation: slideTitle 4s ease-in-out infinite; }
+
+    main { display:grid; grid-template-columns: 1fr 320px; gap:18px; align-items:start; }
+
+    /* sección de contenido principal */
+    .content { font-size:1rem; line-height:1.5; }
+
+    /* forzar aproximadamente 6 líneas: usando ancho, line-height y tamaño de fuente.
+       Si cambia el dispositivo pueden variar; el texto de ejemplo se redactó para ocupar 6 líneas. */
+    .parrafo {
+      background: rgba(255,255,255,0.6);
+      padding:12px;
+      margin-bottom:12px;
+      border-radius:8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    }
+
+    /* imagen que se mueve */
+    .moving-img {
+      width:100%;
+      max-width:280px;
+      margin: 0 auto 12px auto;
+      display:block;
+      animation: floatImg 4s ease-in-out infinite;
+    }
+    @keyframes floatImg {
+      0% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+      100% { transform: translateY(0) rotate(-2deg); }
+    }
+
+    /* área lateral: contenedor de formularios, mapa y media */
+    aside {
+      background: rgba(255,255,255,0.95);
+      padding:12px;
+      border-radius:8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .box { margin-bottom:14px; }
+
+    /* estilo para video incrustado */
+    .video-wrap video {
+      width:100%;
+      border-radius:8px;
+      display:block;
+      margin:12px 0;
+    }
+
+    /* "imagen" con mapa embebido: posicionar iframe encima de una imagen decorativa */
+    .map-image {
+      position:relative;
+      width:100%;
+      height:200px;
+      border-radius:8px;
+      overflow:hidden;
+      background: url('dino.png') center/cover no-repeat; /* imagen decorativa de fondo */
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+    .map-image iframe {
+      position:absolute;
+      inset:12px;
+      border:2px solid rgba(255,255,255,0.9);
+      border-radius:6px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+    }
+
+    /* formulario demo */
+    form.demo label { display:block; margin:8px 0 4px; font-weight:600; }
+    input[type="text"], textarea, select {
+      width:100%;
+      padding:8px;
+      border-radius:6px;
+      border:1px solid #cfcfcf;
+    }
+    .inline { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .btn { margin-top:10px; padding:8px 12px; border:none; border-radius:6px; cursor:pointer; background:#ffb6c1; }
+
+    footer { margin-top:12px; font-size:0.9rem; color:#333; text-align:right; }
+
+    /* responsivo */
+    @media (max-width:900px) {
+      main { grid-template-columns: 1fr; }
+      .moving-img { max-width:220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Era Mesozoica — Proyecto</h1>
+    </header>
+
+    <main>
+      <!-- columna principal: párrafos y video -->
+      <section class="content">
+        <!-- imagen que se mueve a la derecha del primer párrafo -->
+        <img src="dino.png" alt="Dinosaurio" class="moving-img" style="float:right; margin-left:12px; width:180px;">
+
+        <!-- 3 párrafos, cada uno redactado para ocupar ~6 líneas en pantalla normal -->
+        <article class="parrafo">
+          <p>
+            La Era Mesozoica comenzó hace aproximadamente 252 millones de años
+            y finalizó hace unos 66 millones de años. En este periodo se
+            diversificaron los dinosaurios y surgieron reptiles marinos y
+            voladores. El clima varió, favoreciendo ecosistemas muy distintos
+            alrededor del planeta, con grandes cambios geológicos y biológicos.
+          </p>
+        </article>
+
+        <article class="parrafo">
+          <p>
+            Durante el Mesozoico aparecieron los grandes grupos de dinosaurios
+            y también las primeras aves y mamíferos primitivos. Las plantas con
+            flores comenzaron a diversificarse a finales del periodo, ofreciendo
+            nuevas fuentes de alimento y nuevos nichos ecológicos para la vida.
+          </p>
+        </article>
+
+        <!-- video entre párrafo 2 y 3 (requisito) -->
+        <div class="video-wrap">
+          <video controls poster="" >
+            <source src="carlo.mp4" type="video/mp4">
+            Tu navegador no soporta video HTML5.
+          </video>
+        </div>
+
+        <article class="parrafo">
+          <p>
+            La división clásica del Mesozoico comprende tres periodos: Triásico,
+            Jurásico y Cretácico. Cada uno tuvo fauna y flora características;
+            además, los movimientos tectónicos separaron masas terrestres y
+            cambiaron océanos y climas, influyendo en la evolución de las
+            especies hasta su extinción masiva al final del Cretácico.
+          </p>
+        </article>
+      </section>
+
+      <!-- columna lateral: formularios, mapa y explicaciones -->
+      <aside>
+        <div class="box">
+         <h3>Formulario de ejemplo</h3>
+<form class="demo"
+      action="mailto:mesozoic.research.lab@dinomail.com"
+      method="POST"
+      enctype="text/plain">
+
+  <label for="name">Nombre</label>
+  <input type="text" id="name" name="Nombre" placeholder="Tu nombre" required>
+
+  <label for="bio">Biografía breve</label>
+  <textarea id="bio" name="Biografia" rows="3" placeholder="Escribe algo sobre la era..."></textarea>
+
+  <label>Periodo favorito</label>
+  <select name="Periodo_favorito" id="period">
+    <option value="Triasico">Triásico</option>
+    <option value="Jurasico">Jurásico</option>
+    <option value="Cretacico">Cretácico</option>
+  </select>
+
+  <label>¿Te gustaría saber más?</label>
+  <div class="inline">
+    <label><input type="radio" name="Desea_mas_info" value="Si" checked> Sí</label>
+    <label><input type="radio" name="Desea_mas_info" value="No"> No</label>
+  </div>
+
+  <label>Intereses</label>
+  <div class="inline">
+    <label><input type="checkbox" name="Intereses" value="Dinosaurios"> Dinosaurios</label>
+    <label><input type="checkbox" name="Intereses" value="Plantas"> Plantas</label>
+    <label><input type="checkbox" name="Intereses" value="Geologia"> Geología</label>
+  </div>
+
+  <label>Subir una foto (opcional)</label>
+  <input type="file" name="Foto" accept="image/*">
+
+  <button class="btn" type="submit">Enviar</button>
+</form>
+
+<small style="font-size:0.9rem;">Al enviar, tu aplicación de correo creará un mensaje listo para enviar al laboratorio mesozoico.</smal
+
+        <div class="box">
+          <h3>Mapa dentro de una "imagen"</h3>
+          <!-- Contenedor que parece una imagen (usa dino.png como fondo) con el iframe del mapa encima -->
+          <div class="map-image" title="Mapa: Lugar de fósiles (ejemplo)">
+            <!-- Ejemplo de iframe de Google Maps (embebido). Cambia la lat/lng por la que quieras -->
+            <iframe
+              src="https://www.google.com/maps?q=20.0,-100.0&z=6&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <small>El mapa está dentro de la "imagen" para cumplir el requisito.</small>
+        </div>
+
+        <div class="box">
+          <h3>Nota para el hosting</h3>
+          <p style="font-size:0.95rem;">
+            Para publicar la página en Internet sube toda la carpeta (index.html y los
+            archivos multimedia) a un servicio de hosting: GitHub Pages, Netlify o
+            000webhost son opciones gratuitas y sencillas. (Abajo te doy pasos rápidos).
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Proyecto: Era Mesozoica • Entrega: coloca tu nombre aquí
+    </footer>
+  </div>
+
+  <script>
+    /* Ejemplo: manejo simple del formulario para mostrar los valores en pantalla
+       (aquí puedes cambiar para enviar a servidor real si tu hosting lo permite) */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('demoForm');
+      const formData = new FormData(form);
+      const values = {};
+      for (const [k,v] of formData.entries()) {
+        if (values[k]) {
+          // convertir en array si hay repetidos (checkbox)
+          if (!Array.isArray(values[k])) values[k] = [values[k]];
+          values[k].push(v);
+        } else values[k] = v;
+      }
+      document.getElementById('formResult').innerText = "Formulario recibido (simulado): " + JSON.stringify(values, null, 2);
+      return false;
+    }
+  </script>
+</body>
+</html>
